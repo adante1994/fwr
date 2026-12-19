@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>판타지워로드</title>
+<style>body{margin:0;background:#0b0820;color:#fff;font-family:sans-serif;display:flex;align-items:center;justify-content:center;min-height:100vh;text-align:center;padding:24px}
+h2{color:#ffd75a}a,button{display:inline-block;margin-top:14px;padding:12px 26px;border-radius:12px;background:#f59a00;color:#3a2200;font-weight:bold;text-decoration:none;border:0;font-size:16px}small{color:#9fc3dc;word-break:break-all}</style></head>
+<body><div id="m"><h2>판타지워로드</h2><p>서버 주소를 확인하는 중…</p></div>
+<script>
+// server.json 안의 주소로 이동해요. 터널 주소가 바뀌면 server.json 만 고치면 돼요.
+fetch('server.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (j) {
+  var u = String(j.url || '').replace(/\/+$/, '');
+  if (!/^https:\/\/[A-Za-z0-9.-]+$/.test(u)) throw new Error('주소 형식 오류');
+  location.replace(u + '/');
+}).catch(function (e) {
+  document.getElementById('m').innerHTML = '<h2>서버 주소를 못 찾았어요</h2><p>server.json 의 주소를 확인해 주세요.</p><small>' + String(e.message || e) + '</small><br><button onclick="location.reload()">다시 시도</button>';
+});
+</script></body></html>
